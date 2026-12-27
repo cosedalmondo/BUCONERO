@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apri YouTube</title>
+
+<script>
+window.onload = function () {
+
+  const video = "https://www.youtube.com/watch?v=DahEGSAFBuI";
+
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+  if (/Android/i.test(ua)) {
+
+    window.location.href =
+      "intent://www.youtube.com/watch?v=DahEGSAFBuI#Intent;scheme=https;package=com.google.android.youtube;end";
+
+    setTimeout(function () {
+      if (!document.hidden) {
+        window.location.href = video;
+      }
+    }, 1500);
+
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+
+    window.location.href =
+      "youtube://www.youtube.com/watch?v=DahEGSAFBuI";
+
+    setTimeout(function () {
+      if (!document.hidden) {
+        window.location.href = video;
+      }
+    }, 1500);
+
+  } else {
+
+    window.location.href = video;
+
+  }
+
+};
+</script>
+
+</head>
+<body>
+Apertura YouTube...
+<a href="https://youtu.be/DahEGSAFBuI">Apri il video</a>
+</body>
+</html>
